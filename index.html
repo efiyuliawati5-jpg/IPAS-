@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penjelajah Indonesia - Kuis IPAS Kelas 5 SD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus+Jakarta+Sans', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .animate-bounce-slow {
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(-5%); animation-timing-function: cubic-bezier(0.8,0,1,1); }
+            50% { transform: none; animation-timing-function: cubic-bezier(0,0,0.2,1); }
+        }
+    </style>
+</head>
+<body class="bg-sky-50 text-slate-800 min-h-screen p-4 md:p-8 flex flex-col items-center">
+
+    <!-- Header -->
+    <header class="w-full max-w-2xl mb-8 flex justify-between items-center bg-white p-4 rounded-2xl shadow-sm border border-sky-100">
+        <div class="flex items-center gap-2">
+            <div class="p-2 bg-blue-100 rounded-lg text-blue-600">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83a1 1 0 0 1 1.447.894v12.764a2 2 0 0 1-1.106 1.789l-3.659 1.83a2 2 0 0 1-1.788 0l-4.894-2.447a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.528V6.764a2 2 0 0 1 1.106-1.789l3.659-1.83a2 2 0 0 1 1.788 0l4.894 2.447z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg>
+            </div>
+            <h1 class="text-xl font-bold tracking-tight text-blue-900">Penjelajah Indonesia</h1>
+        </div>
+        <button onclick="resetGame()" class="text-slate-400 hover:text-blue-600 transition-colors p-2 rounded-full hover:bg-sky-50">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+        </button>
+    </header>
+
+    <!-- Main Container -->
+    <main id="app-container" class="w-full max-w-2xl bg-white rounded-3xl shadow-xl overflow-hidden border border-sky-100 min-h-[400px]">
+        <!-- Content will be injected here by JavaScript -->
+    </main>
+
+    <footer class="mt-8 text-slate-400 text-xs text-center leading-relaxed">
+        Media Pembelajaran Interaktif Ilmu Pengetahuan Alam dan Sosial (IPAS)<br>
+        Dibuat untuk Siswa Kelas 5 SD &bull; Merdeka Belajar
+    </footer>
+
+    <script>
+        const quizData = {
+            mudah: [
+                {
+                    question: "Indonesia disebut negara Maritim karena...",
+                    options: ["Punya banyak gunung", "Sebagian besar wilayahnya adalah perairan/laut", "Tanahnya sangat subur", "Penduduknya suka berkebun"],
+                    correct: 1,
+                    explanation: "Indonesia memiliki luas laut yang mencapai 2/3 dari seluruh wilayahnya, itulah mengapa kita disebut negara Maritim."
+                },
+                {
+                    question: "Contoh hewan khas tipe Asiatis di Indonesia bagian barat adalah...",
+                    options: ["Kangaroo", "Gajah dan Harimau", "Cendrawasih", "Komodo"],
+                    correct: 1,
+                    explanation: "Hewan Asiatis biasanya berbadan besar seperti Gajah, Harimau, dan Badak yang tinggal di Sumatra, Jawa, atau Kalimantan."
+                },
+                {
+                    question: "Negara Agraris artinya negara yang sebagian besar penduduknya bekerja sebagai...",
+                    options: ["Nelayan", "Polisi", "Petani", "Pilot"],
+                    correct: 2,
+                    explanation: "Agraris berkaitan dengan pertanian. Karena tanah Indonesia subur, banyak penduduk kita yang bercocok tanam."
+                },
+                {
+                    question: "Bunga bangkai dan Rafflesia Arnoldii merupakan flora khas dari pulau...",
+                    options: ["Papua", "Sumatra", "Bali", "Kalimantan"],
+                    correct: 1,
+                    explanation: "Rafflesia Arnoldii dan Bunga Bangkai adalah bunga raksasa yang banyak ditemukan di hutan-hutan Sumatra."
+                },
+                {
+                    question: "Pekerjaan yang biasanya dilakukan oleh penduduk di daerah pesisir pantai adalah...",
+                    options: ["Petani Sayur", "Buruh Pabrik", "Nelayan", "Peternak Sapi"],
+                    correct: 2,
+                    explanation: "Sebagai negara maritim, penduduk yang tinggal dekat laut memanfaatkan kekayaan laut dengan menjadi nelayan."
+                }
+            ],
+            sedang: [
+                {
+                    question: "Garis khayal yang memisahkan fauna tipe Asiatis dan tipe Peralihan disebut...",
+                    options: ["Garis Khatulistiwa", "Garis Weber", "Garis Wallace", "Garis Lintang"],
+                    correct: 2,
+                    explanation: "Garis Wallace ditarik oleh Alfred Russel Wallace untuk membedakan fauna di wilayah barat dengan wilayah tengah Indonesia."
+                },
+                {
+                    question: "Anoa dan Babi Rusa adalah contoh hewan tipe...",
+                    options: ["Asiatis", "Australis", "Peralihan", "Eropa"],
+                    correct: 2,
+                    explanation: "Wilayah Peralihan (tengah) memiliki hewan unik yang tidak ada di tempat lain, seperti Anoa dan Babi Rusa di Sulawesi."
+                },
+                {
+                    question: "Alat transportasi laut yang sangat penting untuk menghubungkan antar pulau di Indonesia adalah...",
+                    options: ["Kereta Api", "Kapal Laut", "Bus", "Pesawat Tempur"],
+                    correct: 1,
+                    explanation: "Sebagai negara kepulauan, kapal laut adalah sarana transportasi utama untuk mengangkut barang dan orang antar pulau."
+                },
+                {
+                    question: "Mengapa Indonesia memiliki tanah yang sangat subur untuk pertanian?",
+                    options: ["Sering turun hujan salju", "Memiliki banyak gunung berapi aktif", "Karena wilayahnya sempit", "Karena dikelilingi es"],
+                    correct: 1,
+                    explanation: "Abu vulkanik dari gunung berapi memberikan nutrisi alami bagi tanah, sehingga Indonesia sangat bagus untuk bertani."
+                },
+                {
+                    question: "Burung Cendrawasih yang cantik berasal dari wilayah Indonesia bagian...",
+                    options: ["Barat", "Tengah", "Timur", "Utara"],
+                    correct: 2,
+                    explanation: "Burung Cendrawasih dijuluki 'Burung dari Surga' dan merupakan fauna tipe Australis dari Papua di timur Indonesia."
+                }
+            ],
+            sukar: [
+                {
+                    question: "Apa dampak letak geografis Indonesia di antara dua samudra terhadap keanekaragaman hayati?",
+                    options: ["Tanah menjadi tandus", "Indonesia tidak punya hutan", "Menjadikan jalur migrasi hewan dan kaya spesies laut", "Mengurangi jumlah curah hujan"],
+                    correct: 2,
+                    explanation: "Arus lintas samudra membawa nutrisi laut yang melimpah, menjadikan perairan Indonesia sebagai 'jantung' terumbu karang dunia."
+                },
+                {
+                    question: "Apa yang dimaksud dengan 'Fauna Endemik'?",
+                    options: ["Hewan yang sudah punah", "Hewan yang hanya ditemukan di satu wilayah tertentu", "Hewan yang hidup di kebun binatang", "Hewan peliharaan manusia"],
+                    correct: 1,
+                    explanation: "Endemik berarti asli dan hanya ada di daerah tersebut, contohnya Komodo yang hanya ada di Nusa Tenggara Timur."
+                },
+                {
+                    question: "Kaitan antara wilayah laut yang luas dengan iklim di Indonesia adalah...",
+                    options: ["Membuat Indonesia selalu musim dingin", "Menyebabkan curah hujan yang tinggi dan udara lembap", "Menghilangkan musim kemarau", "Membuat tanah menjadi asin"],
+                    correct: 1,
+                    explanation: "Penguapan air laut yang besar karena wilayah laut yang luas menyebabkan Indonesia memiliki curah hujan tinggi sebagai ciri iklim tropis."
+                },
+                {
+                    question: "Upaya apa yang paling tepat untuk menjaga kelestarian hutan sebagai negara agraris?",
+                    options: ["Membakar hutan untuk lahan sawit", "Melakukan sistem tebang pilih dan reboisasi", "Menutup semua jalur ke hutan", "Menebang pohon sebanyak mungkin"],
+                    correct: 1,
+                    explanation: "Tebang pilih dan menanam kembali (reboisasi) menjaga agar tanah tetap subur dan sumber air tetap tersedia untuk pertanian."
+                },
+                {
+                    question: "Zona Ekonomi Eksklusif (ZEE) memberikan hak bagi Indonesia untuk...",
+                    options: ["Mengatur cuaca dunia", "Memanfaatkan sumber daya alam di laut sejauh 200 mil", "Menjual pulau ke negara lain", "Melarang semua kapal asing melintas"],
+                    correct: 1,
+                    explanation: "ZEE sejauh 200 mil laut memungkinkan Indonesia mengelola ikan dan mineral di wilayah tersebut secara eksklusif."
+                }
+            ]
+        };
+
+        let currentScreen = 'landing';
+        let currentLevel = null;
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedAnswer = null;
+        let showExplanation = false;
+
+        const container = document.getElementById('app-container');
+
+        function render() {
+            container.innerHTML = '';
+            if (currentScreen === 'landing') renderLanding();
+            else if (currentScreen === 'study') renderStudy();
+            else if (currentScreen === 'level-select') renderLevelSelect();
+            else if (currentScreen === 'quiz') renderQuiz();
+            else if (currentScreen === 'result') renderResult();
+        }
+
+        function renderLanding() {
+            container.innerHTML = `
+                <div class="p-8 text-center">
+                    <div class="flex justify-center gap-4 mb-6">
+                        <div class="animate-bounce-slow p-4 bg-emerald-100 rounded-full text-emerald-600 shadow-lg shadow-emerald-100/50">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 10l6-6"></path><path d="M3 11c0 2.2 1.8 4 4 4a4 4 0 0 0 4-4c0-2.2-1.8-4-4-4a4 4 0 0 0-4 4z"></path><path d="M7 22v-3"></path><path d="M11 15c0 4-5 4-5 4"></path><path d="M15 13l-3-3"></path><path d="M17 11h3l2 2-2 2h-3l-2-2 2-2z"></path></svg>
+                        </div>
+                        <div class="animate-bounce-slow p-4 bg-blue-100 rounded-full text-blue-600 shadow-lg shadow-blue-100/50" style="animation-delay: 0.2s">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path></svg>
+                        </div>
+                    </div>
+                    <h2 class="text-3xl font-extrabold text-slate-900 mb-4 uppercase tracking-tight">Halo, Calon Penjelajah! 🇮🇩</h2>
+                    <p class="text-slate-600 mb-8 text-lg leading-relaxed">Mari mengenal kekayaan alam Indonesia, sang Negara Maritim dan Agraris yang luar biasa.</p>
+                    <div class="grid gap-4">
+                        <button onclick="setScreen('study')" class="group flex items-center justify-center gap-3 bg-white border-2 border-blue-600 text-blue-600 py-4 rounded-2xl font-bold text-lg hover:bg-blue-50 transition-all">
+                            Baca Materi Dulu
+                        </button>
+                        <button onclick="setScreen('level-select')" class="bg-blue-600 text-white py-4 rounded-2xl font-bold text-lg hover:bg-blue-700 transition-all shadow-lg shadow-blue-200">
+                            Langsung Main Kuis
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderStudy() {
+            container.innerHTML = `
+                <div class="p-8">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2">Materi Pembelajaran</h2>
+                    <div class="space-y-6 max-h-[55vh] overflow-y-auto pr-2 custom-scrollbar">
+                        <div class="bg-emerald-50 p-5 rounded-2xl border-l-4 border-emerald-500">
+                            <h3 class="font-bold text-emerald-800 text-lg mb-2">🌿 Keanekaragaman Hayati</h3>
+                            <p class="text-slate-700 text-sm leading-relaxed">Indonesia memiliki flora dan fauna yang dibagi menjadi: Asiatis (Barat), Peralihan (Tengah), dan Australis (Timur).</p>
+                        </div>
+                        <div class="bg-blue-50 p-5 rounded-2xl border-l-4 border-blue-500">
+                            <h3 class="font-bold text-blue-800 text-lg mb-2">🌊 Negara Maritim</h3>
+                            <p class="text-slate-700 text-sm leading-relaxed">Negara yang wilayah lautnya luas. Kita punya lebih dari 17.000 pulau dengan kekayaan laut melimpah.</p>
+                        </div>
+                        <div class="bg-orange-50 p-5 rounded-2xl border-l-4 border-orange-500">
+                            <h3 class="font-bold text-orange-800 text-lg mb-2">🌾 Negara Agraris</h3>
+                            <p class="text-slate-700 text-sm leading-relaxed">Negara yang sebagian besar penduduknya bertani. Tanah kita subur berkat banyaknya gunung berapi.</p>
+                        </div>
+                    </div>
+                    <button onclick="setScreen('level-select')" class="w-full mt-8 bg-blue-600 text-white py-4 rounded-2xl font-bold hover:bg-blue-700">Lanjut Pilih Level</button>
+                </div>
+            `;
+        }
+
+        function renderLevelSelect() {
+            const levelConfigs = {
+                mudah: { color: 'bg-green-400', label: 'Mudah', icon: '🌱', stars: 1 },
+                sedang: { color: 'bg-yellow-400', label: 'Sedang', icon: '🧗', stars: 2 },
+                sukar: { color: 'bg-red-400', label: 'Sukar', icon: '🏆', stars: 3 }
+            };
+
+            let levelButtons = '';
+            for (const [key, val] of Object.entries(levelConfigs)) {
+                levelButtons += `
+                    <button onclick="startQuiz('${key}')" class="${val.color} p-6 rounded-2xl text-white font-bold text-xl flex justify-between items-center transition-all shadow-lg hover:translate-x-2">
+                        <span class="flex items-center gap-3"><span class="bg-white/20 p-2 rounded-lg">${val.icon}</span> ${val.label}</span>
+                        <div class="flex gap-1">${'⭐'.repeat(val.stars)}</div>
+                    </button>
+                `;
+            }
+
+            container.innerHTML = `
+                <div class="p-8">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-2 text-center">Pilih Tingkat Kesulitan</h2>
+                    <p class="text-center text-slate-500 mb-8">Setiap level memiliki 5 pertanyaan!</p>
+                    <div class="grid gap-6">${levelButtons}</div>
+                    <button onclick="setScreen('landing')" class="w-full mt-8 text-slate-400 font-semibold">Kembali</button>
+                </div>
+            `;
+        }
+
+        function renderQuiz() {
+            const currentData = quizData[currentLevel][currentQuestionIndex];
+            const progress = ((currentQuestionIndex + 1) / quizData[currentLevel].length) * 100;
+            const levelColor = currentLevel === 'mudah' ? 'bg-green-400' : currentLevel === 'sedang' ? 'bg-yellow-400' : 'bg-red-400';
+
+            let optionsHtml = '';
+            currentData.options.forEach((opt, idx) => {
+                let btnClass = 'border-slate-100 hover:border-blue-400 hover:bg-blue-50 text-slate-700';
+                let icon = '';
+
+                if (showExplanation) {
+                    if (idx === currentData.correct) {
+                        btnClass = 'border-emerald-500 bg-emerald-50 text-emerald-700';
+                        icon = '✅';
+                    } else if (idx === selectedAnswer) {
+                        btnClass = 'border-red-500 bg-red-50 text-red-700';
+                        icon = '❌';
+                    } else {
+                        btnClass = 'border-slate-100 text-slate-300';
+                    }
+                }
+
+                optionsHtml += `
+                    <button onclick="handleAnswer(${idx})" ${showExplanation ? 'disabled' : ''} class="w-full p-5 rounded-2xl text-left font-semibold border-2 transition-all flex justify-between items-center ${btnClass}">
+                        <span>${opt}</span>
+                        <span>${icon}</span>
+                    </button>
+                `;
+            });
+
+            container.innerHTML = `
+                <div class="p-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="px-4 py-1 rounded-full text-white text-xs font-bold uppercase ${levelColor}">${currentLevel}</span>
+                        <span class="font-bold text-slate-400 text-sm">SOAL ${currentQuestionIndex + 1} / 5</span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-100 rounded-full mb-8 overflow-hidden">
+                        <div class="h-full transition-all duration-500 ${levelColor}" style="width: ${progress}%"></div>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-8 leading-snug">${currentData.question}</h3>
+                    <div class="space-y-4">${optionsHtml}</div>
+                    ${showExplanation ? `
+                        <div class="mt-8">
+                            <div class="bg-amber-50 border border-amber-200 p-5 rounded-2xl flex gap-3">
+                                <div><p class="font-bold text-amber-800">Kenapa ya?</p><p class="text-amber-700 text-sm italic">${currentData.explanation}</p></div>
+                            </div>
+                            <button onclick="nextQuestion()" class="w-full mt-6 bg-slate-900 text-white py-4 rounded-2xl font-bold">Lanjut</button>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function renderResult() {
+            const finalScore = Math.round((score / 5) * 100);
+            container.innerHTML = `
+                <div class="p-8 text-center">
+                    <div class="text-6xl mb-4">🏆</div>
+                    <h2 class="text-3xl font-extrabold text-slate-900 mb-2 text-center">Hore, Hebat!</h2>
+                    <div class="bg-blue-50 p-8 rounded-3xl border-2 border-dashed border-blue-200 mb-8 mt-4">
+                        <p class="text-blue-400 font-bold uppercase text-sm mb-2">Skor Kamu</p>
+                        <div class="text-7xl font-black text-blue-600">${finalScore}</div>
+                        <p class="text-slate-600 mt-4 font-semibold">Benar ${score} dari 5 soal</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button onclick="startQuiz('${currentLevel}')" class="border-2 border-slate-100 py-4 rounded-2xl font-bold">Ulangi</button>
+                        <button onclick="resetGame()" class="bg-blue-600 text-white py-4 rounded-2xl font-bold">Selesai</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // State Management Functions
+        function setScreen(s) { currentScreen = s; render(); }
+        
+        function resetGame() {
+            currentScreen = 'landing';
+            currentLevel = null;
+            render();
+        }
+
+        function startQuiz(lvl) {
+            currentLevel = lvl;
+            currentQuestionIndex = 0;
+            score = 0;
+            selectedAnswer = null;
+            showExplanation = false;
+            currentScreen = 'quiz';
+            render();
+        }
+
+        function handleAnswer(idx) {
+            if (showExplanation) return;
+            selectedAnswer = idx;
+            if (idx === quizData[currentLevel][currentQuestionIndex].correct) score++;
+            showExplanation = true;
+            render();
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex + 1 < 5) {
+                currentQuestionIndex++;
+                selectedAnswer = null;
+                showExplanation = false;
+                render();
+            } else {
+                currentScreen = 'result';
+                render();
+            }
+        }
+
+        // Initial render
+        render();
+    </script>
+</body>
+</html>
